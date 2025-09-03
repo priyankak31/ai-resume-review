@@ -1,0 +1,23 @@
+<div class="container mt-4">
+  <h2>AI Resume Reviewer</h2>
+
+  <label>Choose Job Role:</label>
+  <select [(ngModel)]="selectedRole" class="form-select mb-2">
+    <option value="Frontend Developer">Frontend Developer</option>
+    <option value="Backend Developer">Backend Developer</option>
+    <option value="Full Stack Developer">Full Stack Developer</option>
+    <option value="Data Scientist">Data Scientist</option>
+    <option value="General">General</option>
+  </select>
+
+  <input type="file" (change)="onFileSelected($event)" />
+  <button class="btn btn-primary" (click)="uploadResume()" [disabled]="!selectedFile">
+    Upload & Review
+  </button>
+
+  <div *ngIf="loading">Reviewing your resume...</div>
+  <div *ngIf="review" class="mt-3">
+    <h4>AI Feedback:</h4>
+    <pre>{{ review }}</pre>
+  </div>
+</div>
